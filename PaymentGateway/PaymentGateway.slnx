@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="PaymentGateway.Api/PaymentGateway.Api.csproj" />
+  <Project Path="PaymentGateway.Application/PaymentGateway.Application.csproj" />
+  <Project Path="PaymentGateway.Domain/PaymentGateway.Domain.csproj" />
+  <Project Path="PaymentGateway.Infrastructure/PaymentGateway.Infrastructure.csproj" />
+  <Project Path="PaymentGateway.Tests/PaymentGateway.Tests.csproj" />
+</Solution>
