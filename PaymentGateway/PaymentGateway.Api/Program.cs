@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using PaymentGateway.Application.Interfaces;
 using PaymentGateway.Application.Services;
 using PaymentGateway.Infrastructure.Persistence;
@@ -21,9 +20,8 @@ builder.Host.UseSerilog();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// DB Context
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Database Initializer
+builder.Services.AddSingleton<DatabaseInitializer>();
 
 // Repositories
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
@@ -43,11 +41,11 @@ builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-// Auto-migration
+// Auto-initialize database
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    db.Database.Migrate();
+    var initializer = scope.ServiceProvider.GetRequiredService<DatabaseInitializer>();
+    await initializer.InitializeAsync();
 }
 
 // Configure the HTTP request pipeline.
